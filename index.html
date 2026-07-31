@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Girlfriend Day ❤️</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff9ac7,#ffe3ef);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+.card{background:#fff;padding:25px;border-radius:20px;max-width:380px;width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hidden{display:none}
+button{padding:12px 22px;border:0;border-radius:30px;background:#ff4f81;color:#fff;cursor:pointer}
+img{width:220px;height:220px;object-fit:cover;border-radius:16px}
+.heart{position:fixed;top:-20px;animation:fall 5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="home">
+<h1>💌 Happy Girlfriend Day</h1>
+<p>Klik tombol di bawah yaa ❤️</p>
+<button onclick="openGift()">Buka Hadiah</button>
+</div>
+
+<div id="gift" class="hidden">
+<h2>Untuk Kamu 🌸</h2>
+<img id="photo" src="foto1.jpg" alt="foto">
+<p id="text"></p>
+<button onclick="showEnd()">❤️ Aku Sayang Kamu</button>
+</div>
+
+<div id="end" class="hidden">
+<h1>Happy Girlfriend Day ❤️</h1>
+<p>Terima kasih sudah menjadi bagian dari hidupku. Semoga senyummu selalu ada setiap hari. 🌷</p>
+</div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+const msg=`Hai sayang...
+
+Terima kasih sudah hadir di hidupku.
+
+Semoga kita selalu saling mendukung dan menjadi versi terbaik dari diri kita.
+
+Happy Girlfriend Day ❤️`;
+let i=0;
+const photos=["foto1.jpg","foto2.jpg","foto3.jpg"];
+let p=0;
+function type(){
+ if(i<msg.length){
+  text.innerHTML+=msg.charAt(i);
+  i++;setTimeout(type,35);
+ }
+}
+function openGift(){
+ home.classList.add("hidden");
+ gift.classList.remove("hidden");
+ music.play().catch(()=>{});
+ type();
+ setInterval(()=>{
+   p=(p+1)%photos.length;
+   photo.src=photos[p];
+ },2500);
+}
+function showEnd(){
+ gift.classList.add("hidden");
+ end.classList.remove("hidden");
+ for(let j=0;j<80;j++){
+   let h=document.createElement("div");
+   h.className="heart";
+   h.innerHTML="❤️";
+   h.style.left=Math.random()*100+"vw";
+   h.style.fontSize=(18+Math.random()*20)+"px";
+   h.style.animationDuration=(3+Math.random()*3)+"s";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),6000);
+ }
+}
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="🌸";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize="20px";
+ h.style.animationDuration="6s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+</body>
+</html>
